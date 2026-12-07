@@ -14,8 +14,10 @@ year.
 
 ## Why data files never enter the repo
 
-Inputs live under `D:\L0_raw`, outputs under `D:\L0_raw_sc26`. Neither is inside the working
-tree, and neither may be written, moved, or deleted by a code change.
+Inputs live under `D:\L0_raw\{site}\{year}\ec\raw`, outputs beside them under
+`D:\L0_raw\{site}\{year}\ec\rflux_csv`. Neither is inside the working tree. `raw` is read-only;
+`rflux_csv` is written only by a `ghg2rflux` run, never by a code change, script, or shell command.
+(`D:\L0_raw_sc26` was a one-off project output root and is no longer used.)
 
 - Size: a single `.ghg` is ~1.5 MB and a converted `.csv` ~1.8 MB. A month is gigabytes.
   Git stores them forever, in every clone, and there is no clean way back out.

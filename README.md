@@ -69,7 +69,7 @@ hz = 10              ; default for folders without a marker
 
 [paths]
 input_root = D:\L0_raw
-output_root = D:\L0_raw_sc26
+output_root = D:\L0_raw
 ```
 
 Input is read from `{input_root}\{site}\{year}\ec\raw` and output written to
