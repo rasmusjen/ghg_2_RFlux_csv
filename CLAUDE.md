@@ -5,8 +5,9 @@
 `ghg2rflux` converts raw LI-COR `.ghg` archives into RFlux-ready `.csv` files. It walks
 `D:\L0_raw\{site}\{year}\ec\raw` for `.ghg` archives, reads the `.data` member of each,
 subsets and renames columns, rejects or pads against `expected_rows = 60 * averaging_minutes * hz`,
-and writes one CSV per averaging period to `D:\L0_raw_sc26\{site}\{year}\ec\rflux_csv`.
-Each run also writes an HTML QA manifest and a sidecar CSV into that same output directory.
+and writes one CSV per averaging period to `{output_root}\{site}\{year}\ec\rflux_csv` (default
+`D:\L0_raw\{site}\{year}\ec\rflux_csv`), next to the `raw` folder it was read from. Each run also
+writes an HTML QA manifest and a sidecar CSV into that same output directory.
 
 ## Prime invariant
 
@@ -33,8 +34,15 @@ pre-commit run --all-files
 
 ## Data safety
 
-- `D:\L0_raw` is **read-only source data**. `D:\L0_raw_sc26` is **output data**. Never write,
-  move, or delete under either from a code edit, a script, or a shell command.
+- `D:\L0_raw\{site}\{year}\ec\raw` is **read-only source data**. Never write, move, or delete
+  anything under a `raw` folder: no code edit, script, or shell command, and that includes
+  `ghg2rflux.dir.ini` markers and `disturbance.txt`, which the user places by hand.
+- `D:\L0_raw\{site}\{year}\ec\rflux_csv` is **this tool's output dir**. Only a `ghg2rflux` run
+  writes there (converted CSVs, the HTML QA manifest, the sidecar CSV). Never move or delete
+  existing output by hand or by script; to replace it, re-run with `--overwrite`.
+- Everything else under `D:\L0_raw` is out of bounds: do not write there.
+- `D:\L0_raw_sc26` was a one-off project and may be archived. It is **not** an output root:
+  nothing should write to it or point at it. `D:\L0_raw` is the default for both roots.
 - No data ever enters the repo: no `.ghg`, no converted `.csv`, no run manifest `.html`.
 - The QA manifest and sidecar are written *into the output data dir*. A stray
   `GL-*_ghg2rluxcsv_report_*.html` appearing in `git status` means a run was misconfigured —

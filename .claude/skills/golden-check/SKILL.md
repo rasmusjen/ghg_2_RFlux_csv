@@ -52,7 +52,8 @@ that matters. If the baseline is missing, recapture it — do not skip the check
    and keep a copy of `GHG2RFLUX.py` and `config.ini` in `<scratch>\golden\baseline\` so the
    baseline is self-describing.
 4. Run that reference code with input root `<scratch>\golden\L0_raw` and output root
-   `<scratch>\golden\expected`. Nothing may point at `D:\L0_raw_sc26`.
+   `<scratch>\golden\expected`. Neither root may point at `D:\L0_raw` — that is where the
+   real, published outputs live.
 5. Record the counts (79 converted / 17 excluded) and the file total in the capture notes.
 
 The baseline is data, not source: it lives in the scratch dir and **never enters git**.

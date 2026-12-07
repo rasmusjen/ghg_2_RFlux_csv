@@ -5,7 +5,7 @@ description: Safe procedure for launching a real .ghg to RFlux CSV conversion ru
 
 # run-conversion
 
-A conversion writes thousands of CSVs into `D:\L0_raw_sc26\{site}\{year}\ec\rflux_csv` and can
+A conversion writes thousands of CSVs into `D:\L0_raw\{site}\{year}\ec\rflux_csv` and can
 run for hours. Two runs writing the same tree corrupt each other's outputs and each other's QA
 manifest. Follow these steps in order.
 
@@ -60,7 +60,7 @@ session stays usable; report progress from the tqdm output rather than polling t
 
 Everything goes into the **output data directory**, never into the repo:
 
-- CSVs → `D:\L0_raw_sc26\{site}\{year}\ec\rflux_csv\`
+- CSVs → `D:\L0_raw\{site}\{year}\ec\rflux_csv\`
 - HTML QA manifest → the same directory, named `{site}_ghg2rluxcsv_report_{timestamp}.html`
   (the `ghg2rluxcsv` spelling is a deliberate, preserved typo)
 - sidecar CSV → the same directory, alongside the manifest
