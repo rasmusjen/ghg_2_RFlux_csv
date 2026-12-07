@@ -20,7 +20,7 @@ from .scan import scan_year
 from .settings import RunConfig, base_settings, load_config, parse_years
 
 DEFAULT_INPUT_ROOT = r"D:\L0_raw"
-DEFAULT_OUTPUT_ROOT = r"D:\L0_raw_sc26"
+DEFAULT_OUTPUT_ROOT = r"D:\L0_raw"
 
 
 def default_config_path() -> str:
